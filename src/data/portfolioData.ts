@@ -48,7 +48,7 @@ export const projects: Project[] = [
       "/experience/digiexam/image-10.png",
       "/experience/digiexam/image-11.png",
     ],
-    tags: ["Laravel 12", "PHP 8.4", "Filament v3", "Flutter Web", "Android Kiosk App", "Screen Pinning", "CBT System", "Anti-Cheat Engine", "Database Optimization"],
+    tags: ["Laravel 12", "PHP", "Filament v3", "Flutter Web", "Android Kiosk App", "Screen Pinning", "CBT System", "Anti-Cheat Engine", "Database Optimization"],
     architectureHighlights: [
       {
         title: "Android Kiosk Mode & Screen Pinning Protocol",

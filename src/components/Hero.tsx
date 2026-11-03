@@ -31,7 +31,7 @@ const Hero: React.FC = () => {
             </h1>
 
             <p className="text-body text-base sm:text-lg md:text-xl text-[hsl(var(--fg-muted))] max-w-2xl mx-auto leading-relaxed">
-              Hi, I'm <strong className="text-[hsl(var(--fg))] font-semibold">Risyal Febrianto</strong> — a Full-Stack Engineer with 4+ years of production experience specializing in <span className="text-[hsl(var(--accent))] font-medium">Laravel</span>, <span className="text-[hsl(var(--accent))] font-medium">PHP 8.3</span>, and data-intensive enterprise architectures.
+              Hi, I'm <strong className="text-[hsl(var(--fg))] font-semibold">Risyal Febrianto</strong> — a Full-Stack Engineer with 4+ years of production experience specializing in <span className="text-[hsl(var(--accent))] font-medium">Laravel</span>, <span className="text-[hsl(var(--accent))] font-medium">PHP</span>, and data-intensive enterprise architectures.
             </p>
           </div>
 

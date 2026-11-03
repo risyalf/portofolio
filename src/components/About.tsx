@@ -7,7 +7,7 @@ const About: React.FC = () => {
     {
       category: 'Backend & Systems',
       icon: Server,
-      skills: ['PHP 8.3', 'Laravel 11', 'Node.js', 'RESTful APIs', 'Redis & Queues', 'Microservices'],
+      skills: ['PHP', 'Laravel 11', 'Node.js', 'RESTful APIs', 'Redis & Queues', 'Microservices'],
     },
     {
       category: 'Database & Performance',

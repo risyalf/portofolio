@@ -4,7 +4,7 @@ export const heroData = {
   status: 'Open to High-Impact Engineering Roles',
   tagline: 'Architecting resilient Laravel backends, high-throughput APIs, and data-intensive enterprise systems.',
   description:
-    'Backend-focused software engineer with 4+ years of experience designing mission-critical Warehouse Management Systems (WMS), high-volume ERP integrations, and responsive web applications with Laravel, PHP 8.3, PostgreSQL, and React.',
+    'Backend-focused software engineer with 4+ years of experience designing mission-critical Warehouse Management Systems (WMS), high-volume ERP integrations, and responsive web applications with Laravel, PHP, PostgreSQL, and React.',
   profilePicture: '/risyal.webp',
   metrics: [
     { label: 'Years Experience', value: '4+' },
@@ -13,7 +13,7 @@ export const heroData = {
     { label: 'Core Stack', value: 'Laravel / PHP / React' },
   ],
   skills: [
-    'PHP 8.3',
+    'PHP',
     'Laravel 11',
     'PostgreSQL',
     'MySQL',

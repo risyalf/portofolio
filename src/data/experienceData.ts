@@ -16,7 +16,7 @@ export const jobs: Job[] = [
     dates: '01/2024 — Present',
     location: 'Semarang, Indonesia',
     type: 'Full-time',
-    stack: ['PHP 8.2+', 'Laravel', 'PostgreSQL', 'RESTful APIs', 'Redis', 'WMS'],
+    stack: ['PHP', 'Laravel', 'PostgreSQL', 'RESTful APIs', 'Redis', 'WMS'],
     highlights: 'Spearheaded critical WMS & WPO integration pipeline handling enterprise supply chain data.',
     description: [
       'Engineered and scaled core modules for enterprise Warehouse Management System (WMS), streamlining inventory flow and warehouse logistics.',
