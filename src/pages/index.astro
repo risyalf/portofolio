@@ -16,9 +16,20 @@ import { config } from '../data/config';
 >
   <main class="min-h-screen">
     <Hero />
-    <About />
-    <Experience />
     <PortfolioFeed client:visible />
-    <Footer />
+
+    <!-- About & Experience 2-Column Split (matches Figma) -->
+    <section class="py-16 sm:py-24 border-t border-[hsl(var(--border))]">
+      <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5">
+          <About />
+        </div>
+        <div class="lg:col-span-7">
+          <Experience />
+        </div>
+      </div>
+    </section>
+
+    <Footer client:visible />
   </main>
 </Layout>

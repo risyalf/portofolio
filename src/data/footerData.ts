@@ -13,7 +13,7 @@ export const footerData = {
     },
     {
       name: 'Email',
-      url: 'mailto:risyalfebrianto97@gmail.com',
+      url: 'mailto:hello@risyal.id',
       icon: 'Mail'
     }
   ],

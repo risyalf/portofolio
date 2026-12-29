@@ -1,113 +1,96 @@
-import React from 'react';
-import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import React, { useState } from 'react';
+import { Check } from 'lucide-react';
 import { heroData } from '@/data/heroData';
 
 const Footer: React.FC = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(heroData.contact.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
-    <footer className="border-t border-[hsl(var(--border))] bg-[hsl(var(--bg-elevated))] py-12 px-4" role="contentinfo">
-      <div className="container-wide">
-        <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-[hsl(var(--border))]">
-          
-          {/* Brand & Summary */}
-          <div className="md:col-span-6 space-y-3">
-            <a href="/" className="font-display font-bold text-lg tracking-tight text-[hsl(var(--fg))]">
-              Risyal Febrianto<span className="text-[hsl(var(--accent))]">.</span>
+    <footer id="contact" className="pt-8 pb-14 border-t border-[hsl(var(--border))]" role="contentinfo">
+      <div className="max-w-6xl mx-auto px-6 space-y-14">
+        {/* Contact Card (matches Figma Contact Card) */}
+        <div className="rounded-3xl bg-[hsl(var(--bg-elevated))] border border-[hsl(var(--border))] px-7 py-10 sm:px-14 sm:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="space-y-3 max-w-xl">
+            <h2 className="font-display font-extrabold text-3xl sm:text-[44px] text-[hsl(var(--fg))] tracking-[-0.03em] leading-[1.1]">
+              Let’s work together.
+            </h2>
+            <p className="text-sm sm:text-base text-[hsl(var(--fg-muted))] leading-relaxed">
+              Open to backend engineering, Laravel system architecture, and web development collaborations.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={`mailto:${heroData.contact.email}`}
+              className="btn-primary"
+            >
+              {heroData.contact.email}
             </a>
-            <p className="text-body text-xs sm:text-sm text-[hsl(var(--fg-muted))] max-w-sm leading-relaxed">
-              Full-Stack Developer & Laravel Backend Engineer specializing in resilient systems, PostgreSQL optimization, and high-performance web applications.
-            </p>
-            <div className="pt-2 text-xs font-mono text-[hsl(var(--fg-muted))]">
-              <span>Status: </span>
-              <span className="text-emerald-400 font-semibold">Available for Opportunities</span>
-            </div>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="btn-secondary gap-1.5"
+              aria-label="Copy email address"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4 text-[hsl(var(--accent-emerald))]" aria-hidden="true" />
+                  <span>Copied!</span>
+                </>
+              ) : (
+                <span>Copy email</span>
+              )}
+            </button>
           </div>
-
-          {/* Quick Links */}
-          <div className="md:col-span-3 space-y-2.5">
-            <h4 className="font-display font-semibold text-xs uppercase tracking-wider text-[hsl(var(--fg))]">
-              Navigation
-            </h4>
-            <ul className="space-y-1.5 text-xs text-[hsl(var(--fg-muted))]">
-              <li>
-                <a href="/#about" className="hover:text-[hsl(var(--fg))] transition-colors">About Background</a>
-              </li>
-              <li>
-                <a href="/#experience" className="hover:text-[hsl(var(--fg))] transition-colors">Career Experience</a>
-              </li>
-              <li>
-                <a href="/#projects" className="hover:text-[hsl(var(--fg))] transition-colors">Featured Projects</a>
-              </li>
-              <li>
-                <a
-                  href="https://alrisdigital.web.id"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[hsl(var(--accent))] transition-colors text-[hsl(var(--accent))] font-medium inline-flex items-center gap-1"
-                >
-                  <span>Alris Digital Agency</span>
-                  <span className="text-[10px]">↗</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Social & Contact */}
-          <div className="md:col-span-3 space-y-2.5">
-            <h4 className="font-display font-semibold text-xs uppercase tracking-wider text-[hsl(var(--fg))]">
-              Get in Touch
-            </h4>
-            <div className="flex items-center gap-2">
-              <a
-                href={heroData.contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-[hsl(var(--bg))] border border-[hsl(var(--border))] text-[hsl(var(--fg-muted))] hover:text-[hsl(var(--accent))] hover:border-[hsl(var(--accent)/0.5)] transition-all"
-                aria-label="LinkedIn Profile"
-              >
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href={heroData.contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-[hsl(var(--bg))] border border-[hsl(var(--border))] text-[hsl(var(--fg-muted))] hover:text-[hsl(var(--accent))] hover:border-[hsl(var(--accent)/0.5)] transition-all"
-                aria-label="GitHub Profile"
-              >
-                <Github className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href={`mailto:${heroData.contact.email}`}
-                className="p-2 rounded-lg bg-[hsl(var(--bg))] border border-[hsl(var(--border))] text-[hsl(var(--fg-muted))] hover:text-[hsl(var(--accent))] hover:border-[hsl(var(--accent)/0.5)] transition-all"
-                aria-label="Email Address"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-            <p className="text-xs text-[hsl(var(--fg-muted))] pt-1">
-              risyalfebrianto97@gmail.com
-            </p>
-          </div>
-
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[hsl(var(--fg-muted))]">
+        {/* Minimal Footer Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[hsl(var(--fg-muted))]">
           <div>
-            &copy; {new Date().getFullYear()} Risyal Febrianto. All rights reserved.
+            &copy; {new Date().getFullYear()} {heroData.name}. Full-Stack &amp; Laravel Engineer.
           </div>
 
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-1.5 hover:text-[hsl(var(--fg))] transition-colors"
-            aria-label="Back to top"
-          >
-            <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-6">
+            <a
+              href={heroData.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[hsl(var(--fg))] transition-colors"
+            >
+              GitHub
+            </a>
+            <a
+              href={heroData.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[hsl(var(--fg))] transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={`mailto:${heroData.contact.email}`}
+              className="hover:text-[hsl(var(--fg))] transition-colors"
+            >
+              Email
+            </a>
+            <a
+              href={heroData.contact.resume}
+              download="RISYAL_FEBRIANTO_RESUME.pdf"
+              className="hover:text-[hsl(var(--fg))] transition-colors"
+            >
+              Resume
+            </a>
+          </div>
         </div>
       </div>
     </footer>

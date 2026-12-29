@@ -5,7 +5,7 @@ export const config = {
     'Full-Stack Developer specializing in enterprise Laravel architectures, high-concurrency PHP systems, database optimization, and scalable web platforms.',
   author: 'Risyal Febrianto',
   jobTitle: 'Senior Full-Stack & Laravel Backend Engineer',
-  contactEmail: 'risyalfebrianto97@gmail.com',
+  contactEmail: 'hello@risyal.id',
   keywords:
     'Risyal Febrianto, Full-Stack Developer, Backend Engineer, Laravel Specialist, PHP, PostgreSQL, Redis Horizon, High Throughput, React, TypeScript, WMS Architect, Software Engineer Indonesia',
   favicon: '/favicon.svg',

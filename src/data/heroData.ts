@@ -29,7 +29,7 @@ export const heroData = {
   contact: {
     github: 'https://github.com/risyalf',
     linkedin: 'https://www.linkedin.com/in/risyal-febrianto/',
-    email: 'risyalfebrianto97@gmail.com',
+    email: 'hello@risyal.id',
     resume: '/resume/RISYAL_FEBRIANTO_RESUME.pdf',
   },
 };
